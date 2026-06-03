@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Server Error' }) %>
+
+<section class="empty-state">
+  <h1>Server error</h1>
+  <p>Something went wrong while processing the request.</p>
+  <% if (process.env.NODE_ENV !== 'production' && error?.message) { %>
+    <pre><%= error.message %></pre>
+  <% } %>
+  <a class="button" href="/products">Back to Products</a>
+</section>
+
+<%- include('../partials/footer') %>

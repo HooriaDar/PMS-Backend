@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title: 'New Product' }) %>
+
+<section class="form-panel">
+  <p class="eyebrow">Create</p>
+  <h1>New Product</h1>
+  <form action="<%= action %>" method="<%= method %>">
+    <%- include('form', { product }) %>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

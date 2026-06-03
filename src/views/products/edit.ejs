@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title: `Edit ${product.name}` }) %>
+
+<section class="form-panel">
+  <p class="eyebrow">Update</p>
+  <h1>Edit Product</h1>
+  <form action="<%= action %>" method="<%= method %>">
+    <%- include('form', { product }) %>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

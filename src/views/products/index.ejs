@@ -1,0 +1,54 @@
+<%- include('../partials/header', { title: 'Products' }) %>
+
+<section class="section-header">
+  <div>
+    <p class="eyebrow">Inventory</p>
+    <h1>Products</h1>
+  </div>
+  <a class="button" href="/products/new">Add Product</a>
+</section>
+
+<% if (products.length === 0) { %>
+  <section class="empty-state">
+    <h2>No products yet</h2>
+    <p>Create your first product to see the CRUD flow in action.</p>
+    <a class="button" href="/products/new">Create Product</a>
+  </section>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th class="right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach((product) => { %>
+          <tr>
+            <td><strong><%= product.name %></strong></td>
+            <td><%= product.description || 'No description' %></td>
+            <td>$<%= Number(product.price).toFixed(2) %></td>
+            <td><%= product.stock %></td>
+            <td class="right row-actions">
+              <a class="button button-small" href="/products/<%= product.id %>/edit">Edit</a>
+              <form action="/products/<%= product.id %>?_method=DELETE" method="post">
+                <button class="button button-small button-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<section class="api-note">
+  <h2>REST API</h2>
+  <p><code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code> are available at <code>/api/products</code>.</p>
+</section>
+
+<%- include('../partials/footer') %>
